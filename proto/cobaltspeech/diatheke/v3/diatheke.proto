@@ -444,6 +444,15 @@ message ASRResult {
 
   // Cubic recognition result.
   cobaltspeech.cubic.v5.RecognitionResult cubic_result = 4;
+
+  // Metadata associated with this ASR result, in JSON format. The contents
+  // are opaque to the API and may include system-specific information such as
+  // the session ID and the location of stored audio. If the metadata names a
+  // stored file, the file may still be incomplete when this result is
+  // received. It is complete once the stream has ended. The audio location is
+  // left out if no audio is stored. This field is output only: the server
+  // ignores it when an ASRResult is sent as input.
+  string metadata = 5;
 }
 
 // Information about a wakeword candidate: either the accepted wakeword or a
