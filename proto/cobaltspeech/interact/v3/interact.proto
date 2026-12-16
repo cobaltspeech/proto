@@ -122,7 +122,8 @@ message CreateSessionRequest {
   // Specifies a custom wakeword to use for this session. The
   // wakeword must be enabled in the Cobalt Interact model for this
   // to have any effect. It will override the default wakeword
-  // specified in the model.
+  // specified in the model. Multiple wakewords can be given,
+  // separated by commas (for example, "OK_DAVINCI,HEY_DAVINCI").
   string wakeword = 2;
 
   // This is an optional field to provide any metadata associated with the
@@ -484,12 +485,15 @@ message WakewordResult {
   // may not exist yet when this result is received.
   string metadata = 4;
 
-  // The wakeword that was identified, from the list of wakewords to detect
-  // (for example, "OK_DAVINCI" or "HEY_DAVINCI"). With a wakeword service
-  // available, this is the wakeword that triggered the result. With no
-  // wakeword service available, this is the first wakeword in the list that
-  // matches the start of the transcript. For a near miss, this is the wakeword
-  // the candidate matched.
+  // The wakeword that was identified (for example, "OK_DAVINCI" or
+  // "HEY_DAVINCI"), from the list of wakewords set in
+  // `CreateSessionRequest.wakeword`, or the default wakewords if that is empty.
+  // With a wakeword service available, this is the wakeword that triggered the
+  // result. With no wakeword service available, this is the first wakeword in
+  // the list that matches the start of the transcript. For a near miss, this is
+  // the wakeword the candidate matched. Empty if the server cannot tell which
+  // wakeword was detected. Use `is_accepted` to check whether the wakeword was
+  // accepted.
   string wakeword = 5;
 }
 
