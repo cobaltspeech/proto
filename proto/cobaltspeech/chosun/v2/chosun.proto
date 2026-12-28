@@ -149,7 +149,10 @@ message CNetLink {
 
 // A candidate word within a confusion network link.
 message CNetArc {
+  // The text of the word.
   string word = 1;
+
+  // The word-level confidence, between 0 and 1.
   float confidence = 2;
 }
 
