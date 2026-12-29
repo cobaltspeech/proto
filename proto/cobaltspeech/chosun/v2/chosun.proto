@@ -213,6 +213,7 @@ message Entity {
   // from.
   //
   // It is only set for nbest_tokens queries; otherwise, for text, nbest and
-  // cnet, it is unset (zero value by default).
+  // cnet, it is unset (zero value by default). It is also unset if the entity
+  // does not match any word in the input.
   double asr_confidence = 6;
 }
