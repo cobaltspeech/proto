@@ -149,7 +149,10 @@ message CNetLink {
 
 // A candidate word within a confusion network link.
 message CNetArc {
+  // The text of the word.
   string word = 1;
+
+  // The word-level confidence, between 0 and 1.
   float confidence = 2;
 }
 
@@ -201,5 +204,16 @@ message Entity {
   uint32 end = 4;
 
   // confidence is the confidence value between 0 and 1 for the given entity.
+  // It is a composite of the NLU confidence and asr_confidence, depending on
+  // nbest_config in the model configuration.
   double confidence = 5;
+
+  // asr_confidence is the word-level speech recognition (ASR) confidence,
+  // between 0 and 1, of the words in the input that this entity was extracted
+  // from.
+  //
+  // It is only set for nbest_tokens queries; otherwise, for text, nbest and
+  // cnet, it is unset (zero value by default). It is also unset if the entity
+  // does not match any word in the input.
+  double asr_confidence = 6;
 }
